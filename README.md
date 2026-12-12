@@ -14,16 +14,18 @@ self-contained binary that needs no asset files at run time.
 
 ## Controls
 
-One or two players. Keyboard only.
+One or two players. Player 1 can use the keyboard or a gamepad; player 2 uses the keyboard.
 
-**Menu:** **Up** / **Down** change the highlighted option (number of players, then difficulty); **Space** / **Enter** confirms.
+**Menu:** **Up** / **Down** (or the gamepad's d-pad / left stick) change the highlighted option (number of players, then difficulty); **Space** / **Enter** (or gamepad **A** / **B**) confirms.
 
-| Action | Player 1 | Player 2 |
-|--------|----------|----------|
-| Move   | Arrow keys | W / A / S / D |
-| Shoot / pass | Space | Left Shift |
+| Action | Player 1 | Player 1 gamepad | Player 2 |
+|--------|----------|------------------|----------|
+| Move   | Arrow keys | D-pad or left stick | W / A / S / D |
+| Shoot / pass | Space | A / B | Left Shift |
 
-Press **Esc** to quit.
+Press **Esc** (or gamepad **Start**) to quit.
+
+The gamepad works in the browser too: press one of its buttons once so the browser makes it available to the page. In the browser, Esc and Start don't quit; close the tab instead.
 
 **Playing on a non-US keyboard?** The game reads *physical key positions* (US QWERTY layout), not the printed letters — so on an AZERTY or QWERTZ keyboard a labelled key may sit somewhere else. This matters most for Player 2's `W A S D` keys. Find each key on the picture below and press the same spot on your own board.
 

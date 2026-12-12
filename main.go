@@ -71,7 +71,7 @@ func update() {
 				game = NewGame(NewControls(0), nil, menuDifficulty, assets, audio)
 			}
 		} else {
-			selectionChange := 0
+			selectionChange := padMenuMove()
 			if keyJustPressed(sdl.SCANCODE_DOWN) {
 				selectionChange = 1
 			} else if keyJustPressed(sdl.SCANCODE_UP) {
