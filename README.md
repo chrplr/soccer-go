@@ -23,6 +23,8 @@ One or two players. Player 1 can use the keyboard or a gamepad; player 2 uses th
 | Move   | Arrow keys | D-pad or left stick | W / A / S / D |
 | Shoot / pass | Space | A / B | Left Shift |
 
+On a phone or tablet, the browser version shows its controls below the game, or on each side of it when the device is held sideways. They are for player 1: the pad moves, and the **Shoot** button shoots, passes and confirms menu choices. Player 2 needs a keyboard.
+
 Press **Esc** (or gamepad **Start**) to quit.
 
 The gamepad works in the browser too: press one of its buttons once so the browser makes it available to the page. In the browser, Esc and Start don't quit; close the tab instead.

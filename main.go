@@ -156,6 +156,15 @@ func main() {
 		Height: Height,
 		Images: imagesFS,
 		// Audio is nil: soccer keeps its own mixer (menu theme + crowd loop).
+
+		// Shown on phones and tablets, in the browser build only.
+		Touch: &pgzgo.TouchControls{
+			Left: sdl.SCANCODE_LEFT, Right: sdl.SCANCODE_RIGHT,
+			Up: sdl.SCANCODE_UP, Down: sdl.SCANCODE_DOWN,
+			Buttons: []pgzgo.TouchButton{
+				{Label: "Shoot", Key: sdl.SCANCODE_SPACE},
+			},
+		},
 	})
 	if err != nil {
 		panic(err)
