@@ -52,12 +52,11 @@ func NewAudio() *Audio {
 		}
 	}
 
-	a.music = a.loopingTrack(m, "music/theme.ogg", 0.5)
+	a.music = a.musicTrack(m, "music/theme.ogg", 0.5)
 	// The crowd loop is one of the sound effects rather than music.
 	if snd, ok := a.sounds["crowd"]; ok {
 		if t, err := m.CreateTrack(); err == nil {
 			t.SetAudio(snd)
-			t.SetLoops(-1)
 			a.crowd = t
 		}
 	}
@@ -82,7 +81,7 @@ func loadAudioFromFS(m *mixer.Mixer, p string) *mixer.Audio {
 	return snd
 }
 
-func (a *Audio) loopingTrack(m *mixer.Mixer, p string, gain float32) *mixer.Track {
+func (a *Audio) musicTrack(m *mixer.Mixer, p string, gain float32) *mixer.Track {
 	audio := loadAudioFromFS(m, p)
 	if audio == nil {
 		return nil
@@ -92,7 +91,6 @@ func (a *Audio) loopingTrack(m *mixer.Mixer, p string, gain float32) *mixer.Trac
 		return nil
 	}
 	t.SetAudio(audio)
-	t.SetLoops(-1)
 	t.SetGain(gain)
 	return t
 }
@@ -114,11 +112,19 @@ func (a *Audio) play(key string) {
 	}
 }
 
+// playLooped starts a track that repeats until stopped. Starting a track resets
+// its loop count, so the count has to be set afterwards.
+func playLooped(t *mixer.Track) {
+	if t == nil {
+		return
+	}
+	t.Play(0)
+	t.SetLoops(-1)
+}
+
 // StartMenuMusic plays the looping theme and stops the crowd.
 func (a *Audio) StartMenuMusic() {
-	if a.music != nil {
-		a.music.Play(0)
-	}
+	playLooped(a.music)
 	if a.crowd != nil {
 		a.crowd.Stop(0)
 	}
@@ -129,9 +135,7 @@ func (a *Audio) StartMatchAudio() {
 	if a.music != nil {
 		a.music.Stop(0)
 	}
-	if a.crowd != nil {
-		a.crowd.Play(0)
-	}
+	playLooped(a.crowd)
 	a.Play("start")
 }
 

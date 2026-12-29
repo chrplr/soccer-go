@@ -8,7 +8,8 @@ import "github.com/Zyko0/go-sdl3/sdl"
 
 // keyDown / keyJustPressed read the harness keyboard snapshot (held and
 // rising-edge). Pressed is edge-detected against the previous frame, so unlike
-// the original it is safe to call more than once per frame.
+// the original it stays true if called again in the same frame; Controls.shoot
+// needs the original's behaviour and does its own edge detection.
 func keyDown(sc sdl.Scancode) bool        { return app.Keyboard.Held(sc) }
 func keyJustPressed(sc sdl.Scancode) bool { return app.Keyboard.Pressed(sc) }
 
@@ -22,6 +23,7 @@ func padLeft() bool          { return app.Gamepad.Left() || app.Gamepad.AxisX() 
 func padRight() bool         { return app.Gamepad.Right() || app.Gamepad.AxisX() >= padDeadZone }
 func padUp() bool            { return app.Gamepad.Up() || app.Gamepad.AxisY() <= -padDeadZone }
 func padDown() bool          { return app.Gamepad.Down() || app.Gamepad.AxisY() >= padDeadZone }
+func padButtonDown() bool    { return app.Gamepad.Button0() || app.Gamepad.Button1() }
 func padButtonPressed() bool { return app.Gamepad.Button0Pressed() || app.Gamepad.Button1Pressed() }
 
 // padMenuPrev is the gamepad's vertical direction at the last padMenuMove call.
@@ -58,21 +60,24 @@ func startPressed() bool {
 type Controls struct {
 	up, down, left, right, shootKey sdl.Scancode
 	pad                             bool
+	shootHeld                       bool // shoot button state at the last shoot call
 }
 
+// NewControls starts with the shoot button counted as held, so that the press
+// that confirms the menu does not also act in the match.
 func NewControls(playerNum int) *Controls {
 	if playerNum == 0 {
 		return &Controls{
 			up: sdl.SCANCODE_UP, down: sdl.SCANCODE_DOWN,
 			left: sdl.SCANCODE_LEFT, right: sdl.SCANCODE_RIGHT,
 			shootKey: sdl.SCANCODE_SPACE,
-			pad:      true,
+			pad:      true, shootHeld: true,
 		}
 	}
 	return &Controls{
 		up: sdl.SCANCODE_W, down: sdl.SCANCODE_S,
 		left: sdl.SCANCODE_A, right: sdl.SCANCODE_D,
-		shootKey: sdl.SCANCODE_LSHIFT,
+		shootKey: sdl.SCANCODE_LSHIFT, shootHeld: true,
 	}
 }
 
@@ -92,6 +97,11 @@ func (c *Controls) move(speed float64) Vec2 {
 	return Vec2{dx, dy}.Mul(speed)
 }
 
+// shoot reports each press once, as in the Python original: the press that kicks
+// the ball must not also switch control back from the receiver to the kicker.
 func (c *Controls) shoot() bool {
-	return keyJustPressed(c.shootKey) || (c.pad && padButtonPressed())
+	down := keyDown(c.shootKey) || (c.pad && padButtonDown())
+	pressed := down && !c.shootHeld
+	c.shootHeld = down
+	return pressed
 }

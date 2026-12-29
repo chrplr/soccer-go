@@ -240,6 +240,9 @@ end) is reproduced with a `drawItem{main, shadow}` list and `sort.SliceStable`.
 
 - **`key_just_pressed`** uses a `key_status` dict in Python; Go keeps a per-frame
   keyboard snapshot (`keys`/`prevKeys`) and derives the rising edge from it.
+  `Controls.shoot` tracks its own button state instead, because a press must be
+  reported only once, even if `shoot()` is called again in the same frame, as in
+  Python.
   `Controls` still maps two key sets (arrows+Space, WASD+Shift) to `move()` and
   `shoot()`.
 - **Two enums** (`State`, `MenuState`) → two `const … iota` blocks, driving the
